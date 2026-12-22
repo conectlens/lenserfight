@@ -146,3 +146,23 @@ Before approving or modifying AI-powered code, always consider AI cost, token us
 **Validation:** Run smallest relevant check. State what was/wasn't validated. If CI wasn't run, say so.
 
 <!-- nx configuration end-->
+
+<!-- lensbrain:begin -->
+Read [.lensbrain/](.lensbrain/README.md) first: it is this region's second brain (rules, plans, memory, evidence). Start a session with `lensbrain resume`: it shows where the work stands. <!-- lensbrain -->
+<!-- lensbrain:end -->
+
+<!-- lensbrain:rules:begin -->
+- Before you change code, run `lensbrain context` for the rules and the plan, and read both indexes: the decisions
+  and guides in [`.lensbrain/store/knowledge/AGENTS.md`](.lensbrain/store/knowledge/AGENTS.md) and the facts in [`.lensbrain/store/memory/MEMORY.md`](.lensbrain/store/memory/MEMORY.md), a map of areas once there are many. Before
+  you open a file, run `lensbrain find WORDS` or `lensbrain context "WORDS"`. They hold what the code does not say.
+- Before you end a session, record what you decided with `lensbrain decision TITLE` and what you learned with
+  `lensbrain memory add`, so every agent in this folder reads it. A tool that keeps its own memory files may keep them;
+  what lasts goes into the brain too.
+- When the user asks you to remember, correct or forget something, in any words or language, change the brain, not
+  your tool's own memory. Look for what it already holds with `lensbrain memory list --match "WORDS"`, then use
+  `lensbrain memory add` for a new fact, `lensbrain memory update --id ID` for one that changed or was wrong, or
+  `lensbrain memory forget --id ID`. When several entries fit or the request is unclear, ask, and change nothing until
+  you know. Say it is done only after that succeeded; when it fails, say so, repeat the request in your answer and
+  save it nowhere else. What the user only mentions is not a request. If your tool's own memory holds the same fact,
+  correct or remove that copy too.
+<!-- lensbrain:rules:end -->
